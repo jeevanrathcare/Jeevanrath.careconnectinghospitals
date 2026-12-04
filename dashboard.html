@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Top Navbar -->
     <nav class="top-navbar">
         <div class="nav-brand">Jeevan Rath <span>HOSPITAL</span></div>
         <div class="nav-links">
@@ -18,10 +17,9 @@
         </div>
     </nav>
 
-    <div class="main-container">
-        <!-- TOP WIDGETS: CALENDAR & CLOCK -->
-        <div class="widgets-container">
-            <!-- Calendar Widget -->
+    <div class="main-container fade-in">
+        <!-- TOP WIDGETS -->
+        <div class="widgets-container slide-up">
             <div class="widget-box calendar-box">
                 <div class="cal-header">
                     <button id="prevMonth">&lt;</button>
@@ -31,7 +29,6 @@
                 <div class="cal-grid" id="calendarGrid"></div>
             </div>
 
-            <!-- Clock Widget -->
             <div class="widget-box clock-box">
                 <div class="analog-clock" id="analogClock">
                     <div class="center-dot"></div>
@@ -42,16 +39,16 @@
                 <div class="digital-time">
                     <h2 id="digitalDate">09, 2017</h2>
                     <p id="digitalDay">Thursday, February</p>
-                    <div class="24hr-timer" id="timer24h">24H: 00:00:00</div>
+                    <div class="24hr-timer pulse" id="timer24h">24H: 00:00:00</div>
                 </div>
             </div>
         </div>
 
-        <!-- HOSPITAL OPERATIONS -->
-        <div class="operations-section">
+        <!-- OPERATIONS -->
+        <div class="operations-section slide-up">
             <div class="section-header">
                 <h2>Live Hospital Status</h2>
-                <button class="save-btn" onclick="saveOperations()"><i class="fa-solid fa-floppy-disk"></i> Save All</button>
+                <button class="save-btn ripple" onclick="saveOperations()"><i class="fa-solid fa-floppy-disk"></i> Save All</button>
             </div>
             
             <div class="info-grid">
@@ -80,73 +77,61 @@
                         <input type="time" id="slotStart">
                         <span>to</span>
                         <input type="time" id="slotEnd">
-                        <button class="add-slot-btn" onclick="addSlot()">+</button>
+                        <button class="add-slot-btn ripple" onclick="addSlot()">+</button>
                     </div>
                 </div>
+                
+                <!-- ADDRESS WITH LOCK -->
                 <div class="input-group">
                     <label>Address</label>
-                    <input type="text" id="hospAddress" placeholder="Enter full address">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <input type="text" id="hospAddress" placeholder="Enter full address" disabled>
+                        <button class="lock-btn locked" onclick="toggleLock('addr')" id="lock-addr"><i class="fa-solid fa-lock"></i> Locked</button>
+                    </div>
+                    <span class="lock-msg" id="msg-addr">By Locking this option you don't have to select this everyday</span>
                 </div>
             </div>
 
-            <!-- Dynamic Fields with Lock/Unlock -->
+            <!-- Dynamic Fields -->
             <div class="dynamic-fields">
-                
-                <!-- Ambulance -->
+                <!-- Ambulance, Blood, Bed, Doctor, Services, Receptionist (Same as before with locks) -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-truck-medical"></i> Ambulance</div>
                     <div class="field-inputs">
-                        <select id="ambStatus" disabled>
-                            <option value="available">Available</option>
-                            <option value="not available">Not Available</option>
-                        </select>
+                        <select id="ambStatus" disabled><option value="available">Available</option><option value="not available">Not Available</option></select>
                         <input type="text" id="ambDriver" placeholder="Driver Number" disabled>
                     </div>
                     <button class="lock-btn locked" onclick="toggleLock('amb')" id="lock-amb"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-amb">By Locking this option you don't have to select this everyday</span>
                 </div>
-
-                <!-- Blood -->
+                
+                <!-- ... (Blood, Bed, Doctor, Services, Receptionist remain exactly the same, just copy from previous code) ... -->
+                <!-- Paste all the previous field-rows here -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-droplet"></i> Blood Bank</div>
                     <div class="field-inputs">
-                        <select id="bloodStatus" disabled>
-                            <option value="available">Available</option>
-                            <option value="not available">Not Available</option>
-                        </select>
+                        <select id="bloodStatus" disabled><option value="available">Available</option><option value="not available">Not Available</option></select>
                         <input type="text" id="bloodType" placeholder="Type: O+, B-, etc." disabled>
                     </div>
                     <button class="lock-btn locked" onclick="toggleLock('blood')" id="lock-blood"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-blood">By Locking this option you don't have to select this everyday</span>
                 </div>
-
-                <!-- Beds -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-bed"></i> Beds</div>
                     <div class="field-inputs">
-                        <select id="bedStatus" disabled>
-                            <option value="available">Available</option>
-                            <option value="not available">Not Available</option>
-                        </select>
+                        <select id="bedStatus" disabled><option value="available">Available</option><option value="not available">Not Available</option></select>
                     </div>
                     <button class="lock-btn locked" onclick="toggleLock('bed')" id="lock-bed"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-bed">By Locking this option you don't have to select this everyday</span>
                 </div>
-
-                <!-- Doctor -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-user-doctor"></i> Doctors</div>
                     <div class="field-inputs">
-                        <select id="docStatus" disabled>
-                            <option value="available">Available</option>
-                            <option value="not available">Not Available</option>
-                        </select>
+                        <select id="docStatus" disabled><option value="available">Available</option><option value="not available">Not Available</option></select>
                     </div>
                     <button class="lock-btn locked" onclick="toggleLock('doc')" id="lock-doc"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-doc">By Locking this option you don't have to select this everyday</span>
                 </div>
-
-                <!-- Services -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-stethoscope"></i> Services</div>
                     <div class="field-inputs">
@@ -155,8 +140,6 @@
                     <button class="lock-btn locked" onclick="toggleLock('serv')" id="lock-serv"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-serv">By Locking this option you don't have to select this everyday</span>
                 </div>
-
-                <!-- Receptionist -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-phone"></i> Receptionist</div>
                     <div class="field-inputs">
@@ -165,15 +148,25 @@
                     <button class="lock-btn locked" onclick="toggleLock('rec')" id="lock-rec"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-rec">By Locking this option you don't have to select this everyday</span>
                 </div>
-
             </div>
         </div>
 
-        <!-- PROFILE SECTION -->
-        <div class="profile-section" id="profileSection">
-            <div class="profile-banner"></div>
+        <!-- PROFILE SECTION (UPDATED) -->
+        <div class="profile-section slide-up" id="profileSection">
+            <!-- Banner Upload -->
+            <div class="profile-banner" id="profileBanner" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053');">
+                <label for="bannerUpload" class="upload-icon"><i class="fa-solid fa-camera"></i> Change Banner</label>
+                <input type="file" id="bannerUpload" accept="image/*" style="display:none;" onchange="changeBanner(event)">
+            </div>
+            
             <div class="profile-content">
-                <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff&size=150" alt="Profile" class="profile-avatar">
+                <!-- Profile Photo Upload -->
+                <div class="avatar-container">
+                    <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff&size=150" alt="Profile" class="profile-avatar" id="profileAvatar">
+                    <label for="avatarUpload" class="avatar-upload-btn"><i class="fa-solid fa-camera"></i></label>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display:none;" onchange="changeAvatar(event)">
+                </div>
+                
                 <div class="profile-info">
                     <h2>City Care Hospital</h2>
                     <div class="profile-stats">
@@ -181,7 +174,7 @@
                         <span><b>0</b> Followers</span>
                         <span><b>0</b> Following</span>
                     </div>
-                    <button class="edit-profile-btn">Edit Profile</button>
+                    <button class="edit-profile-btn ripple">Edit Profile</button>
                     <div class="profile-details">
                         <p><i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra</p>
                         <p><i class="fa-solid fa-calendar-days"></i> Joined in Nov 2026</p>
@@ -190,6 +183,8 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Tabs & Posts -->
             <div class="profile-tabs">
                 <div class="tab active">Activity Feed</div>
                 <div class="tab">Trips</div>
@@ -197,52 +192,76 @@
                 <div class="tab">Reviews</div>
                 <div class="tab">Forums</div>
             </div>
+
+            <!-- Post Input Area -->
+            <div class="post-creation-area">
+                <textarea id="postText" placeholder="Share an update or post an image..."></textarea>
+                <div class="post-actions">
+                    <label for="postImage" class="post-image-btn ripple"><i class="fa-solid fa-image"></i> Add Image</label>
+                    <input type="file" id="postImage" accept="image/*" style="display:none;" onchange="previewPostImage(event)">
+                    <button class="post-submit-btn ripple" onclick="createPost()">Post</button>
+                </div>
+                <div id="postImagePreviewContainer" style="display:none;">
+                    <img id="postImagePreview" src="" alt="Preview">
+                </div>
+            </div>
+
+            <!-- Feed Container -->
+            <div id="activityFeed" class="activity-feed">
+                <!-- Dummy Post -->
+                <div class="feed-item slide-up">
+                    <div class="feed-header">
+                        <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff" alt="Avatar">
+                        <div>
+                            <h4>City Care Hospital</h4>
+                            <p>Today at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <p>Welcome to our new official page! We are now accepting online appointments via Jeevan Rath.</p>
+                    <div class="feed-image">
+                        <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000" alt="Hospital">
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- PLANS SECTION -->
-        <div class="plans-section">
+        <!-- PLANS SECTION (Same as before) -->
+        <!-- ... Copy the plans section from previous code ... -->
+        <div class="plans-section slide-up">
             <h2>Choose Your Subscription</h2>
             <div class="plans-grid">
                 <div class="plan-card">
                     <h3>Monthly</h3>
                     <div class="price">₹999<span>/mo</span></div>
                     <ul>
-                        <li>Verified Profile</li>
-                        <li>Direct Reception Connect</li>
-                        <li>WhatsApp Slips</li>
+                        <li>Verified Profile</li><li>Direct Reception Connect</li><li>WhatsApp Slips</li>
                     </ul>
-                    <button class="buy-btn">Select Plan</button>
+                    <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card featured">
                     <div class="badge">Best Value</div>
                     <h3>3 Months</h3>
                     <div class="price">₹2499<span>/qtr</span></div>
                     <ul>
-                        <li>₹833/month</li>
-                        <li>Save ₹500</li>
-                        <li>All Base Features</li>
+                        <li>₹833/month</li><li>Save ₹500</li><li>All Base Features</li>
                     </ul>
-                    <button class="buy-btn">Select Plan</button>
+                    <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card">
                     <h3>6 Months</h3>
                     <div class="price">₹4499<span>/half</span></div>
                     <ul>
-                        <li>₹750/month</li>
-                        <li>Save ₹1,500</li>
-                        <li>Local "Featured Clinic" Badge</li>
+                        <li>₹750/month</li><li>Save ₹1,500</li><li>Local "Featured Clinic" Badge</li>
                     </ul>
-                    <button class="buy-btn">Select Plan</button>
+                    <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card">
                     <h3>Annual</h3>
                     <div class="price">₹7799<span>/yr</span></div>
                     <ul>
-                        <li>₹666/month</li>
-                        <li>Save ₹4000</li>
-                        <li>Featured Badge + Free QR Standee</li>
+                        <li>₹666/month</li><li>Save ₹4000</li><li>Featured Badge + Free QR Standee</li>
                     </ul>
-                    <button class="buy-btn">Select Plan</button>
+                    <button class="buy-btn ripple">Select Plan</button>
                 </div>
             </div>
         </div>
