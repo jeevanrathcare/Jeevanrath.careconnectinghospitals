@@ -11,6 +11,11 @@ function loginDoctor() {
     }
 }
 
+function logout() { 
+    localStorage.removeItem('isDoctorLogged'); 
+    window.location.href = 'index.html'; 
+}
+
 if(window.location.pathname.includes('dashboard.html')) {
     if(localStorage.getItem('isDoctorLogged') !== 'true') {
         window.location.href = 'index.html';
@@ -18,7 +23,6 @@ if(window.location.pathname.includes('dashboard.html')) {
 }
 
 // --- CALENDAR & CLOCK LOGIC ---
-// (Same as previous code, no changes needed here)
 let currentDate = new Date();
 const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -51,7 +55,6 @@ function updateClock() {
     const now = new Date();
     const sec = now.getSeconds(); const min = now.getMinutes(); const hr = now.getHours();
     if(document.getElementById('secHand')) {
-        // ANIMATION: Smooth transition on clock hands
         document.getElementById('secHand').style.transition = 'transform 0.1s cubic-bezier(0.4, 2.5, 0.6, 1)';
         document.getElementById('secHand').style.transform = `rotate(${sec * 6}deg)`;
         document.getElementById('minHand').style.transform = `rotate(${min * 6 + sec * 0.1}deg)`;
@@ -67,7 +70,7 @@ function updateClock() {
 }
 if(document.querySelector('.clock-box')) { setInterval(updateClock, 1000); updateClock(); }
 
-// --- LOCK / UNLOCK LOGIC (Now Includes Address) ---
+// --- LOCK / UNLOCK LOGIC ---
 function toggleLock(id) {
     const btn = document.getElementById(`lock-${id}`);
     const msg = document.getElementById(`msg-${id}`);
@@ -97,8 +100,26 @@ function toggleCloseTime() {
     document.getElementById('closeTimeBox').style.display = status === 'close' ? 'block' : 'none';
 }
 
+// --- SAVE DATA LOCALLY ---
 function saveOperations() {
-    alert("All hospital details have been saved successfully!");
+    const data = {
+        hospitalName: document.getElementById('hospName').value,
+        date: new Date().toLocaleDateString(),
+        status: document.getElementById('hospStatus').value,
+        closeTime: document.getElementById('hospCloseTime').value,
+        ambulance: document.getElementById('ambStatus').value,
+        driver: document.getElementById('ambDriver').value,
+        blood: document.getElementById('bloodStatus').value,
+        bloodType: document.getElementById('bloodType').value,
+        bed: document.getElementById('bedStatus').value,
+        doctor: document.getElementById('docStatus').value,
+        services: document.getElementById('services').value,
+        reception: document.getElementById('reception').value,
+        address: document.getElementById('hospAddress').value
+    };
+
+    localStorage.setItem('hospitalOpsData', JSON.stringify(data));
+    alert("Data Saved Successfully! (Local Storage)");
 }
 
 function scrollToProfile() { document.getElementById('profileSection').scrollIntoView({behavior: 'smooth'}); }
@@ -107,8 +128,6 @@ function openSettings() { alert("Settings panel will open here."); }
 function addSlot() { alert("New slot added to the list."); }
 
 // --- PROFILE & POST LOGIC ---
-
-// Load saved data from LocalStorage
 window.onload = function() {
     if(localStorage.getItem('hospitalBanner')) {
         document.getElementById('profileBanner').style.backgroundImage = `url(${localStorage.getItem('hospitalBanner')})`;
@@ -116,8 +135,6 @@ window.onload = function() {
     if(localStorage.getItem('hospitalAvatar')) {
         document.getElementById('profileAvatar').src = localStorage.getItem('hospitalAvatar');
     }
-    
-    // Load Feed Posts
     loadPosts();
 };
 
@@ -172,29 +189,21 @@ function createPost() {
         time: new Date().toLocaleString()
     };
 
-    // Save to LocalStorage
     let posts = JSON.parse(localStorage.getItem('hospitalPosts')) || [];
-    posts.unshift(newPost); // Add to top
+    posts.unshift(newPost);
     localStorage.setItem('hospitalPosts', JSON.stringify(posts));
 
-    // Clear inputs
     document.getElementById('postText').value = '';
     document.getElementById('postImagePreviewContainer').style.display = 'none';
     postImageBase64 = null;
-
-    // Reload feed
     loadPosts();
 }
 
 function loadPosts() {
     const feed = document.getElementById('activityFeed');
     if(!feed) return;
-
     let posts = JSON.parse(localStorage.getItem('hospitalPosts')) || [];
-    
-    // Clear feed but keep the first dummy post (optional, I'm clearing all and showing only user posts for simplicity)
     feed.innerHTML = ''; 
-
     posts.forEach(post => {
         let imgHtml = post.image ? `<div class="feed-image"><img src="${post.image}" alt="Post"></div>` : '';
         feed.innerHTML += `
