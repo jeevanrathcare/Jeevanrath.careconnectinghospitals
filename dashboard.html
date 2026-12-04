@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" href="hospital-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="nav-brand">Jeevan Rath <span>HOSPITAL</span></div>
+        <div class="nav-links">
+            <button onclick="toggleMenu()"><i class="fa-solid fa-bars"></i> Menu</button>
+            <button onclick="openSettings()"><i class="fa-solid fa-gear"></i> Settings</button>
+            <button onclick="scrollToProfile()"><i class="fa-solid fa-user"></i> Profile</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- TOP WIDGETS: CALENDAR & CLOCK -->
+        <div class="widgets-container">
+            <!-- Calendar Widget -->
+            <div class="widget-box calendar-box">
+                <div class="cal-header">
+                    <button id="prevMonth">&lt;</button>
+                    <h3 id="monthYear">FEB 2026</h3>
+                    <button id="nextMonth">&gt;</button>
+                </div>
+                <div class="cal-grid" id="calendarGrid"></div>
+            </div>
+
+            <!-- Clock Widget -->
+            <div class="widget-box clock-box">
+                <div class="analog-clock" id="analogClock">
+                    <div class="center-dot"></div>
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand min-hand" id="minHand"></div>
+                    <div class="hand sec-hand" id="secHand"></div>
+                </div>
+                <div class="digital-time">
+                    <h2 id="digitalDate">09, 2017</h2>
+                    <p id="digitalDay">Thursday, February</p>
+                    <div class="24hr-timer" id="timer24h">24H: 00:00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOSPITAL OPERATIONS -->
+        <div class="operations-section">
+            <div class="section-header">
+                <h2>Live Hospital Status</h2>
+                <button class="save-btn" onclick="saveOperations()"><i class="fa-solid fa-floppy-disk"></i> Save All</button>
+            </div>
+            
+            <div class="info-grid">
+                <div class="input-group">
+                    <label>Hospital Name</label>
+                    <input type="text" id="hospName" value="City Care Hospital" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Date & Day</label>
+                    <input type="text" id="hospDate" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Status</label>
+                    <select id="hospStatus" onchange="toggleCloseTime()">
+                        <option value="open">Open</option>
+                        <option value="close">Closed</option>
+                    </select>
+                </div>
+                <div class="input-group" id="closeTimeBox" style="display:none;">
+                    <label>Will Open At</label>
+                    <input type="time" id="hospCloseTime">
+                </div>
+                <div class="input-group">
+                    <label>Available Slots</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="time" id="slotStart">
+                        <span>to</span>
+                        <input type="time" id="slotEnd">
+                        <button class="add-slot-btn" onclick="addSlot()">+</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Address</label>
+                    <input type="text" id="hospAddress" placeholder="Enter full address">
+                </div>
+            </div>
+
+            <!-- Dynamic Fields with Lock/Unlock -->
+            <div class="dynamic-fields">
+                
+                <!-- Ambulance -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-truck-medical"></i> Ambulance</div>
+                    <div class="field-inputs">
+                        <select id="ambStatus" disabled>
+                            <option value="available">Available</option>
+                            <option value="not available">Not Available</option>
+                        </select>
+                        <input type="text" id="ambDriver" placeholder="Driver Number" disabled>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('amb')" id="lock-amb"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-amb">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+                <!-- Blood -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-droplet"></i> Blood Bank</div>
+                    <div class="field-inputs">
+                        <select id="bloodStatus" disabled>
+                            <option value="available">Available</option>
+                            <option value="not available">Not Available</option>
+                        </select>
+                        <input type="text" id="bloodType" placeholder="Type: O+, B-, etc." disabled>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('blood')" id="lock-blood"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-blood">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+                <!-- Beds -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-bed"></i> Beds</div>
+                    <div class="field-inputs">
+                        <select id="bedStatus" disabled>
+                            <option value="available">Available</option>
+                            <option value="not available">Not Available</option>
+                        </select>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('bed')" id="lock-bed"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-bed">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+                <!-- Doctor -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-user-doctor"></i> Doctors</div>
+                    <div class="field-inputs">
+                        <select id="docStatus" disabled>
+                            <option value="available">Available</option>
+                            <option value="not available">Not Available</option>
+                        </select>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('doc')" id="lock-doc"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-doc">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+                <!-- Services -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-stethoscope"></i> Services</div>
+                    <div class="field-inputs">
+                        <input type="text" id="services" placeholder="Dental, Gynecology, Cardiac..." disabled>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('serv')" id="lock-serv"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-serv">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+                <!-- Receptionist -->
+                <div class="field-row">
+                    <div class="field-label"><i class="fa-solid fa-phone"></i> Receptionist</div>
+                    <div class="field-inputs">
+                        <input type="text" id="reception" placeholder="Contact Number" disabled>
+                    </div>
+                    <button class="lock-btn locked" onclick="toggleLock('rec')" id="lock-rec"><i class="fa-solid fa-lock"></i> Locked</button>
+                    <span class="lock-msg" id="msg-rec">By Locking this option you don't have to select this everyday</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div class="profile-section" id="profileSection">
+            <div class="profile-banner"></div>
+            <div class="profile-content">
+                <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff&size=150" alt="Profile" class="profile-avatar">
+                <div class="profile-info">
+                    <h2>City Care Hospital</h2>
+                    <div class="profile-stats">
+                        <span><b>1</b> Contributions</span>
+                        <span><b>0</b> Followers</span>
+                        <span><b>0</b> Following</span>
+                    </div>
+                    <button class="edit-profile-btn">Edit Profile</button>
+                    <div class="profile-details">
+                        <p><i class="fa-solid fa-location-dot"></i> Nagpur, Maharashtra</p>
+                        <p><i class="fa-solid fa-calendar-days"></i> Joined in Nov 2026</p>
+                        <p><i class="fa-solid fa-plus"></i> Add a website</p>
+                        <p><i class="fa-solid fa-plus"></i> Write some details about yourself</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <div class="tab active">Activity Feed</div>
+                <div class="tab">Trips</div>
+                <div class="tab">Photos</div>
+                <div class="tab">Reviews</div>
+                <div class="tab">Forums</div>
+            </div>
+        </div>
+
+        <!-- PLANS SECTION -->
+        <div class="plans-section">
+            <h2>Choose Your Subscription</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3>Monthly</h3>
+                    <div class="price">₹999<span>/mo</span></div>
+                    <ul>
+                        <li>Verified Profile</li>
+                        <li>Direct Reception Connect</li>
+                        <li>WhatsApp Slips</li>
+                    </ul>
+                    <button class="buy-btn">Select Plan</button>
+                </div>
+                <div class="plan-card featured">
+                    <div class="badge">Best Value</div>
+                    <h3>3 Months</h3>
+                    <div class="price">₹2499<span>/qtr</span></div>
+                    <ul>
+                        <li>₹833/month</li>
+                        <li>Save ₹500</li>
+                        <li>All Base Features</li>
+                    </ul>
+                    <button class="buy-btn">Select Plan</button>
+                </div>
+                <div class="plan-card">
+                    <h3>6 Months</h3>
+                    <div class="price">₹4499<span>/half</span></div>
+                    <ul>
+                        <li>₹750/month</li>
+                        <li>Save ₹1,500</li>
+                        <li>Local "Featured Clinic" Badge</li>
+                    </ul>
+                    <button class="buy-btn">Select Plan</button>
+                </div>
+                <div class="plan-card">
+                    <h3>Annual</h3>
+                    <div class="price">₹7799<span>/yr</span></div>
+                    <ul>
+                        <li>₹666/month</li>
+                        <li>Save ₹4000</li>
+                        <li>Featured Badge + Free QR Standee</li>
+                    </ul>
+                    <button class="buy-btn">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="hospital-script.js"></script>
+</body>
+</html>
