@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="login-body">
-    <div class="login-card">
+    <div class="login-card slide-up">
         <div class="login-header">
-            <i class="fa-solid fa-hospital-user"></i>
+            <!-- Yahan apni logo ka naam daalein -->
+            <img src="hospital-logo.png" alt="Logo" style="height: 60px; margin-bottom: 15px; border-radius: 8px;">
             <h2>Jeevan Rath Partner</h2>
             <p>Secure Hospital & Doctor Login</p>
         </div>
@@ -18,7 +19,7 @@
             <input type="text" id="docName" placeholder="Hospital / Doctor Name" required>
             <input type="email" id="docEmail" placeholder="Official Email ID" required>
             <input type="password" id="authCode" placeholder="Doctor Auth Code (e.g. DOC-101)" required>
-            <button onclick="loginDoctor()">Verify & Login</button>
+            <button onclick="loginDoctor()" class="ripple">Verify & Login</button>
         </div>
     </div>
     <script src="hospital-script.js"></script>
