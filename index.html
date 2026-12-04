@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Login - Jeevan Rath</title>
+    <link rel="stylesheet" href="hospital-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fa-solid fa-hospital-user"></i>
+            <h2>Jeevan Rath Partner</h2>
+            <p>Secure Hospital & Doctor Login</p>
+        </div>
+        <div class="login-form">
+            <input type="text" id="docName" placeholder="Hospital / Doctor Name" required>
+            <input type="email" id="docEmail" placeholder="Official Email ID" required>
+            <input type="password" id="authCode" placeholder="Doctor Auth Code (e.g. DOC-101)" required>
+            <button onclick="loginDoctor()">Verify & Login</button>
+        </div>
+    </div>
+    <script src="hospital-script.js"></script>
+</body>
+</html>
