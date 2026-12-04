@@ -9,11 +9,15 @@
 </head>
 <body>
     <nav class="top-navbar">
-        <div class="nav-brand">Jeevan Rath <span>HOSPITAL</span></div>
+        <div class="nav-brand" style="display: flex; align-items: center; gap: 10px;">
+            <img src="hospital-logo.png" alt="Logo" style="height: 35px;">
+            Jeevan Rath <span>HOSPITAL</span>
+        </div>
         <div class="nav-links">
             <button onclick="toggleMenu()"><i class="fa-solid fa-bars"></i> Menu</button>
             <button onclick="openSettings()"><i class="fa-solid fa-gear"></i> Settings</button>
             <button onclick="scrollToProfile()"><i class="fa-solid fa-user"></i> Profile</button>
+            <button onclick="logout()" style="background:#dc3545;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
         </div>
     </nav>
 
@@ -37,18 +41,18 @@
                     <div class="hand sec-hand" id="secHand"></div>
                 </div>
                 <div class="digital-time">
-                    <h2 id="digitalDate">09, 2017</h2>
-                    <p id="digitalDay">Thursday, February</p>
+                    <h2 id="digitalDate">Loading...</h2>
+                    <p id="digitalDay">Loading...</p>
                     <div class="24hr-timer pulse" id="timer24h">24H: 00:00:00</div>
                 </div>
             </div>
         </div>
 
-        <!-- OPERATIONS -->
+        <!-- OPERATIONS SECTION -->
         <div class="operations-section slide-up">
             <div class="section-header">
                 <h2>Live Hospital Status</h2>
-                <button class="save-btn ripple" onclick="saveOperations()"><i class="fa-solid fa-floppy-disk"></i> Save All</button>
+                <button class="save-btn ripple" onclick="saveOperations()"><i class="fa-solid fa-floppy-disk"></i> Save Details</button>
             </div>
             
             <div class="info-grid">
@@ -81,7 +85,6 @@
                     </div>
                 </div>
                 
-                <!-- ADDRESS WITH LOCK -->
                 <div class="input-group">
                     <label>Address</label>
                     <div style="display:flex; gap:10px; align-items:center;">
@@ -92,9 +95,7 @@
                 </div>
             </div>
 
-            <!-- Dynamic Fields -->
             <div class="dynamic-fields">
-                <!-- Ambulance, Blood, Bed, Doctor, Services, Receptionist (Same as before with locks) -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-truck-medical"></i> Ambulance</div>
                     <div class="field-inputs">
@@ -104,9 +105,6 @@
                     <button class="lock-btn locked" onclick="toggleLock('amb')" id="lock-amb"><i class="fa-solid fa-lock"></i> Locked</button>
                     <span class="lock-msg" id="msg-amb">By Locking this option you don't have to select this everyday</span>
                 </div>
-                
-                <!-- ... (Blood, Bed, Doctor, Services, Receptionist remain exactly the same, just copy from previous code) ... -->
-                <!-- Paste all the previous field-rows here -->
                 <div class="field-row">
                     <div class="field-label"><i class="fa-solid fa-droplet"></i> Blood Bank</div>
                     <div class="field-inputs">
@@ -151,16 +149,14 @@
             </div>
         </div>
 
-        <!-- PROFILE SECTION (UPDATED) -->
+        <!-- PROFILE SECTION -->
         <div class="profile-section slide-up" id="profileSection">
-            <!-- Banner Upload -->
             <div class="profile-banner" id="profileBanner" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053');">
                 <label for="bannerUpload" class="upload-icon"><i class="fa-solid fa-camera"></i> Change Banner</label>
                 <input type="file" id="bannerUpload" accept="image/*" style="display:none;" onchange="changeBanner(event)">
             </div>
             
             <div class="profile-content">
-                <!-- Profile Photo Upload -->
                 <div class="avatar-container">
                     <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff&size=150" alt="Profile" class="profile-avatar" id="profileAvatar">
                     <label for="avatarUpload" class="avatar-upload-btn"><i class="fa-solid fa-camera"></i></label>
@@ -184,7 +180,6 @@
                 </div>
             </div>
 
-            <!-- Tabs & Posts -->
             <div class="profile-tabs">
                 <div class="tab active">Activity Feed</div>
                 <div class="tab">Trips</div>
@@ -193,7 +188,6 @@
                 <div class="tab">Forums</div>
             </div>
 
-            <!-- Post Input Area -->
             <div class="post-creation-area">
                 <textarea id="postText" placeholder="Share an update or post an image..."></textarea>
                 <div class="post-actions">
@@ -206,61 +200,36 @@
                 </div>
             </div>
 
-            <!-- Feed Container -->
-            <div id="activityFeed" class="activity-feed">
-                <!-- Dummy Post -->
-                <div class="feed-item slide-up">
-                    <div class="feed-header">
-                        <img src="https://ui-avatars.com/api/?name=City+Care&background=001f3f&color=fff" alt="Avatar">
-                        <div>
-                            <h4>City Care Hospital</h4>
-                            <p>Today at 10:30 AM</p>
-                        </div>
-                    </div>
-                    <p>Welcome to our new official page! We are now accepting online appointments via Jeevan Rath.</p>
-                    <div class="feed-image">
-                        <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000" alt="Hospital">
-                    </div>
-                </div>
-            </div>
+            <div id="activityFeed" class="activity-feed"></div>
         </div>
 
-        <!-- PLANS SECTION (Same as before) -->
-        <!-- ... Copy the plans section from previous code ... -->
+        <!-- PLANS SECTION -->
         <div class="plans-section slide-up">
             <h2>Choose Your Subscription</h2>
             <div class="plans-grid">
                 <div class="plan-card">
                     <h3>Monthly</h3>
                     <div class="price">₹999<span>/mo</span></div>
-                    <ul>
-                        <li>Verified Profile</li><li>Direct Reception Connect</li><li>WhatsApp Slips</li>
-                    </ul>
+                    <ul><li>Verified Profile</li><li>Direct Reception Connect</li><li>WhatsApp Slips</li></ul>
                     <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card featured">
                     <div class="badge">Best Value</div>
                     <h3>3 Months</h3>
                     <div class="price">₹2499<span>/qtr</span></div>
-                    <ul>
-                        <li>₹833/month</li><li>Save ₹500</li><li>All Base Features</li>
-                    </ul>
+                    <ul><li>₹833/month</li><li>Save ₹500</li><li>All Base Features</li></ul>
                     <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card">
                     <h3>6 Months</h3>
                     <div class="price">₹4499<span>/half</span></div>
-                    <ul>
-                        <li>₹750/month</li><li>Save ₹1,500</li><li>Local "Featured Clinic" Badge</li>
-                    </ul>
+                    <ul><li>₹750/month</li><li>Save ₹1,500</li><li>Local "Featured Clinic" Badge</li></ul>
                     <button class="buy-btn ripple">Select Plan</button>
                 </div>
                 <div class="plan-card">
                     <h3>Annual</h3>
                     <div class="price">₹7799<span>/yr</span></div>
-                    <ul>
-                        <li>₹666/month</li><li>Save ₹4000</li><li>Featured Badge + Free QR Standee</li>
-                    </ul>
+                    <ul><li>₹666/month</li><li>Save ₹4000</li><li>Featured Badge + Free QR Standee</li></ul>
                     <button class="buy-btn ripple">Select Plan</button>
                 </div>
             </div>
